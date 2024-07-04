@@ -6,3 +6,20 @@ ex)5f2459ac9fa6dc2500314019
 9fa6dc: Machine Identifier(can change by machine)
 2500: Process ID(can change by machine/process)  
 314019: An incremental counter
+## Automation
+```python
+import datetime as dt
+
+year, month, day, hour, minute, second = 2019, 1, 1, 0, 0, 0
+q = int(input("1 : Full ID\n2 : Partial ID\n"))
+if q == 1:
+    full_id = input("Full ID: ")
+    machine_id = full_id[8:14]
+    process_id = full_id[14:18]
+    counter = full_id[18:]
+elif q == 2:
+    machine_id = input("Machine ID: ")
+    process_id = input("Process ID: ")
+    counter = input("Counter: ")
+
+print(format(int(str(dt.datetime(year, month, day, hour, minute, second).timestamp())[:8]), 'x')+machine_id+process_id+counter)```
